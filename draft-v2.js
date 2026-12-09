@@ -130,7 +130,6 @@
       '<div class="dv-ov-card">' +
         '<div class="dv-ov-scroll">' +
           '<div class="dv-ov-bar">' +
-            '<span class="dv-ov-eyebrow"></span>' +
             '<button class="dv-ov-close" type="button">' +
               '<span data-da="Luk">Close</span><span aria-hidden="true">&#10005;</span>' +
             '</button>' +
@@ -158,13 +157,12 @@
     });
   }
 
-  function openOverlay(href, eyebrow) {
+  function openOverlay(href) {
     // Resolve before touching history: pushState moves document.baseURI, and a
     // relative fetch issued afterwards would resolve against the NEW url.
     var url = new URL(href, PAGE_URL).href;
 
     lastFocus = document.activeElement;
-    ov.querySelector('.dv-ov-eyebrow').textContent = eyebrow || '';
     ovBody.innerHTML = '<div class="dv-ov-loading">Loading…</div>';
     ovScroll.scrollTop = 0;
     ov.classList.add('is-open');
@@ -264,8 +262,9 @@
 
       e.preventDefault();
       e.stopPropagation();
-      var cat = card.querySelector('.project-category');
-      openOverlay(href, cat ? cat.textContent.trim() : '');
+      // the card's category is not passed through: the panel already shows
+      // Category and Industry from the project page, under the title
+      openOverlay(href);
     }, true);
   }
 

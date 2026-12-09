@@ -213,14 +213,6 @@ body.dv-locked .dv-pill { opacity: 0; pointer-events: none; transform: translate
   padding: 1.5rem 2.6rem 1.1rem;
   background: linear-gradient(to bottom, var(--d-card) 66%, rgba(239, 230, 205, 0));
 }
-.dv-ov-eyebrow {
-  font-family: 'Lato', sans-serif;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--d-blue);
-}
 .dv-ov-close {
   display: inline-flex;
   align-items: center;
