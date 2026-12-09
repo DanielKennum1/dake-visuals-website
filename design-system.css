@@ -920,3 +920,24 @@ summary:focus-visible,
     opacity: 1 !important;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   11 · NO PAGE SCROLLBAR
+   Hidden on every page, in every engine: scrollbar-width for Firefox,
+   -ms-overflow-style for old Edge, a zero-width ::-webkit-scrollbar for
+   Chrome and Safari. scrollbar-gutter goes back to auto at the same time —
+   it was holding a strip of empty cream open for a bar that no longer
+   paints. Scrolling itself is untouched: wheel, trackpad, keyboard, touch
+   and anchor jumps all behave exactly as before.
+   ───────────────────────────────────────────────────────────────────────── */
+html {
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}

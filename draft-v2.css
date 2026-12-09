@@ -1,0 +1,765 @@
+/* ============================================================
+   DRAFT v2 — layered on top of design-system.css
+   Four ideas pulled from the reference sites:
+     2  persistent booking pill          (Jesko Jets)
+     3  corner metadata + live clock     (The First The Last, 13322566869)
+     7  project opens as an overlay      (The First The Last)
+     8  full-bleed display type          (Santalarch, 13322566869)
+   Plus a reworked contact form in the style of the booking page.
+
+   Nothing here is on the live site. draft-home / draft-work /
+   draft-contact are the only pages that load it.
+   ============================================================ */
+
+:root {
+  --d-ink: #0a0a0a;
+  --d-meta: rgba(10, 10, 10, 0.42);
+  --d-meta-strong: rgba(10, 10, 10, 0.72);
+  --d-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* the same blue the "Let's create" button fills with, and the one the
+     definition term and ::selection already use */
+  --d-blue: #35529d;
+  --d-blue-deep: #2c4482;
+  --d-blue-lift: #4e71cc;
+  /* the testimonial cards' surface on the home page (design-system's
+     --card-surface) and their hairline, so the contact form and its boxes
+     are the same cream as those */
+  --d-card: #efe6cd;
+  --d-line: rgba(10, 10, 10, 0.09);
+}
+
+/* ── 2 · PERSISTENT BOOKING PILL ───────────────────────────────
+   Jesko Jets keeps "Book the Flight" pinned bottom-centre at every
+   scroll position. Solid ink so it reads over cream AND over video. */
+
+.dv-pill {
+  position: fixed;
+  right: 2.2rem;
+  bottom: 2.2rem;
+  z-index: 9000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.5rem 0.95rem 1.7rem;
+  border-radius: 999px;
+  background: var(--d-blue);
+  color: #f7efdb;
+  text-decoration: none;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 14px 38px -12px rgba(53, 82, 157, 0.55);
+  /* enters after the page has settled, never competes with the reveal */
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--d-ease), transform 0.6s var(--d-ease),
+              box-shadow 0.3s var(--d-ease), background 0.3s var(--d-ease);
+}
+.dv-pill.is-in { opacity: 1; transform: translateY(0); }
+.dv-pill:hover {
+  background: var(--d-blue-deep);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14), 0 20px 48px -12px rgba(53, 82, 157, 0.65);
+}
+.dv-pill .dv-pill-arrow {
+  display: inline-flex;
+  transition: transform 0.3s var(--d-ease);
+}
+.dv-pill:hover .dv-pill-arrow { transform: translateX(4px); }
+
+/* the drawn arrow — sits on the cap height, inherits the button's colour */
+.dv-arrow { display: block; flex: 0 0 auto; }
+
+/* a hairline ring so it never dissolves into a dark video frame */
+.dv-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+/* out of the way while the mobile menu is open or an overlay is up */
+body.menu-is-open .dv-pill,
+body.dv-locked .dv-pill { opacity: 0; pointer-events: none; transform: translateY(14px); }
+
+@media (max-width: 600px) {
+  .dv-pill {
+    right: 50%;
+    transform: translate(50%, 14px);
+    bottom: 1.1rem;
+    padding: 0.82rem 1.3rem 0.82rem 1.45rem;
+    font-size: 0.66rem;
+  }
+  .dv-pill.is-in { transform: translate(50%, 0); }
+  body.menu-is-open .dv-pill,
+  body.dv-locked .dv-pill { transform: translate(50%, 14px); }
+}
+
+/* ── 8 · FULL-BLEED DISPLAY TYPE ───────────────────────────────
+   Santalarch crops SANTAL off both edges of the viewport. The point
+   is that the word is bigger than the screen can hold — it reads as
+   confidence, and it costs nothing but tracking. */
+
+.dv-bleed {
+  width: 100%;
+  overflow: hidden;
+  background: var(--cream);
+  padding: 2.6rem 0 0.4rem;
+}
+.dv-bleed { text-align: center; }
+.dv-bleed .definition-name,
+.dv-bleed .contact-headline {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 13.1vw;          /* tuned so DAKE VISUALS just touches both edges */
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+/* the contact headline bleeds inside its grey box instead */
+.contact-grey-box .dv-bleed {
+  background: transparent;
+  max-width: none;          /* the hero capped itself at 900px */
+  /* left, not centred — the 4% gutter puts it on the same line as the
+     form card and the sidebar underneath */
+  text-align: left;
+  padding: 0.8rem 4% 0.2rem;
+}
+.contact-grey-box .dv-bleed .contact-headline {
+  font-size: 19.5vw;
+  letter-spacing: -0.05em;
+  color: var(--white);
+}
+
+/* the definition grid loses its heading, so the text column needs
+   to start level with the photos again */
+.dv-bleed-host .definition { padding-top: 1.4rem; }
+
+@media (max-width: 600px) {
+  .dv-bleed { padding: 1.6rem 0 0.2rem; }
+  .dv-bleed .definition-name { font-size: 13.6vw; }
+  .contact-grey-box .dv-bleed .contact-headline { font-size: 20vw; }
+}
+
+/* ── 7 · PROJECT OVERLAY ───────────────────────────────────────
+   The First The Last opens a case study as a panel over the grid. Here it is
+   a card rather than a full screen: a darker cream than the page, rounded,
+   inset far enough that the work grid stays visible around it — so it reads
+   as something laid on top of the page, not a new page. */
+
+.dv-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.4vh 3vw;
+  /* the grid behind stays legible, just pushed back */
+  background: rgba(16, 14, 10, 0.44);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.38s var(--d-ease);
+  pointer-events: none;
+}
+.dv-ov.is-open { opacity: 1; pointer-events: auto; }
+
+.dv-ov-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1240px;
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 26px;
+  /* a clear step down from the page cream (#f7efdb) */
+  background: var(--d-card);
+  border: 1px solid rgba(10, 10, 10, 0.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 40px 90px -30px rgba(0, 0, 0, 0.55);
+  transform: translateY(18px) scale(0.985);
+  transition: transform 0.46s var(--d-ease);
+}
+.dv-ov.is-open .dv-ov-card { transform: translateY(0) scale(1); }
+
+.dv-ov-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2.6rem;
+  /* no track down the right edge — it cut a hard line through the card's
+     rounded corner. The panel still scrolls exactly as before. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.dv-ov-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* top bar — category on the left, Close on the right */
+.dv-ov-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 2.6rem 1.1rem;
+  background: linear-gradient(to bottom, var(--d-card) 66%, rgba(239, 230, 205, 0));
+}
+.dv-ov-eyebrow {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--d-blue);
+}
+.dv-ov-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0.4rem 0;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.5);
+  transition: color 0.25s var(--d-ease);
+}
+.dv-ov-close:hover { color: var(--d-blue); }
+.dv-ov-close span:last-child { font-size: 1.1rem; line-height: 0; }
+
+.dv-ov-head { padding: 0.4rem 2.6rem 1.9rem; }
+.dv-ov-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+}
+.dv-ov-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.6rem;
+  margin-top: 1.6rem;
+}
+.dv-ov-meta div label {
+  display: block;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.42);
+  margin-bottom: 0.3rem;
+}
+.dv-ov-meta div span {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0a0a0a;
+}
+
+.dv-ov-player {
+  width: calc(100% - 5.2rem);
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.dv-ov-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* The vertical projects (.project-hero-trio on the source page): six or nine
+   9:16 films, three across, exactly as the project page lays them out. The
+   ratio comes from the work, not from this grid. */
+.dv-ov-players {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  padding: 0 2.6rem;
+}
+.dv-ov-players .dv-ov-player {
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 9 / 16;
+}
+
+/* the stills stack three across instead of running sideways */
+.dv-ov-frames { margin-top: 2.8rem; }
+.dv-ov-frames .dv-ov-label {
+  display: block;
+  padding: 0 2.6rem;
+  margin-bottom: 1rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.45);
+}
+/* Three across, square, cover — the same grid, ratio and crop the project
+   page itself uses (.frames-grid / .frame-item), so a still looks identical
+   in the overlay and on the page. */
+.dv-ov-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  padding: 0 2.6rem;
+}
+.dv-ov-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: rgba(10, 10, 10, 0.08);
+  display: block;
+}
+
+.dv-ov-loading {
+  padding: 3rem 2.6rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.4);
+}
+
+body.dv-locked { overflow: hidden; }
+
+@media (max-width: 900px) {
+  .dv-ov-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .dv-ov { padding: 1.6vh 2vw; }
+  .dv-ov-card { border-radius: 18px; }
+  .dv-ov-bar { padding: 1.1rem 1.2rem 0.9rem; }
+  .dv-ov-head { padding: 0.3rem 1.2rem 1.4rem; }
+  .dv-ov-player { width: calc(100% - 2.4rem); }
+  .dv-ov-players { padding: 0 1.2rem; gap: 0.5rem; }
+  .dv-ov-frames .dv-ov-label, .dv-ov-grid { padding: 0 1.2rem; }
+  .dv-ov-grid { grid-template-columns: repeat(2, 1fr); }
+  .dv-ov-meta { gap: 1.5rem; }
+}
+
+/* ── CONTACT FORM, REBUILT IN THE BOOKING-PAGE STYLE ───────────
+   Same fields, same order, same names — only the surface changes.
+   The booking page uses a glass card with bold labels sitting above
+   white rounded inputs; that is what this reproduces, in a dark
+   variant so it still belongs on the grey contact panel. */
+
+.dv-formcard {
+  position: relative;
+  border-radius: 26px;
+  padding: 40px 44px 36px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+              0 30px 70px -34px rgba(0, 0, 0, 0.55),
+              0 8px 24px -14px rgba(0, 0, 0, 0.3);
+}
+.dv-formcard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 50% at 50% -10%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%);
+}
+.dv-formcard > * { position: relative; }
+
+/* the fields: label above, boxed control below — the booking-page rhythm,
+   replacing the underline rule the contact page used */
+/* design-system.css boxes the .field wrapper itself. The booking page puts
+   the box on the control and the label outside it, so the wrapper has to be
+   stripped back to a plain block first — hover and focus states included. */
+.dv-formcard .field,
+.dv-formcard .field:hover,
+.dv-formcard .field:focus-within {
+  display: block;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+.dv-formcard .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+.dv-formcard .field label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 0.55rem;
+}
+.dv-formcard .field:focus-within label { color: #fff; }
+
+.dv-formcard .field input,
+.dv-formcard .field textarea {
+  width: 100%;
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.dv-formcard .field textarea { min-height: 128px; line-height: 1.5; resize: none; }
+.dv-formcard .field input::placeholder,
+.dv-formcard .field textarea::placeholder { color: rgba(255, 255, 255, 0.34); }
+.dv-formcard .field input:hover,
+.dv-formcard .field textarea:hover { border-color: rgba(255, 255, 255, 0.36); }
+.dv-formcard .field input:focus,
+.dv-formcard .field textarea:focus {
+  border-color: var(--d-blue-lift);
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 0 0 3px rgba(78, 113, 204, 0.32);
+}
+.dv-formcard .field input:-webkit-autofill,
+.dv-formcard .field input:-webkit-autofill:hover,
+.dv-formcard .field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #4a4a4a inset;
+  -webkit-text-fill-color: #fff;
+}
+
+/* the booking page's solid pill, not the contact page's outline one */
+.dv-formcard .form-submit {
+  padding-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.dv-formcard .btn-submit {
+  min-height: 52px;
+  padding: 0.9rem 2.4rem;
+  border-radius: 999px;
+  background: var(--d-blue);
+  border: 1.5px solid var(--d-blue);
+  color: #f7efdb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 12px 30px -14px rgba(53, 82, 157, 0.75);
+}
+.dv-formcard .btn-submit:hover {
+  background: var(--d-blue-lift);
+  border-color: var(--d-blue-lift);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .dv-formcard { padding: 28px 20px 26px; border-radius: 18px; }
+  .dv-formcard .form-row { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ─── CONTACT SIDEBAR ───────────────────────────────────────────────
+   The Instagram link sat at 0.78rem, heavier than the FOLLOW label
+   above it and than the phone number and address beside it. Dropped to
+   the label's own 0.65rem so the column reads as one block. The chevron
+   is sized in em, so it comes down with the text. */
+.contact-sidebar .sidebar-socials a { font-size: 0.65rem; }
+
+/* ─── CONTACT ON CREAM ──────────────────────────────────────────────
+   The page used to sit on a dark grey slab. It now runs on the same
+   cream as the rest of the site, so everything that was white-on-dark
+   is re-grounded as ink-on-cream, and the right-hand column is split
+   into its own boxes to give the open cream some structure.
+   Ordered page-top down: slab, headline, form, sidebar, overlays. */
+
+/* The slab. design-system.css gives it a radius and an --e2 drop shadow so
+   it reads as a panel lifted off the page; that only made sense while it was
+   grey. On cream it just drew a seam across an otherwise continuous page, so
+   the lift, the radius and the inset gutter all come off. */
+.contact-grey-box {
+  background: var(--cream);
+  border-radius: 0;
+  box-shadow: none;
+}
+.contact-content-wrap { padding: 0; }
+.contact-grey-box .dv-bleed { background: transparent; }
+.contact-grey-box .dv-bleed .contact-headline { color: var(--black); }
+
+/* the form card: the same surface the overlay uses, so the two read as
+   one family, with the glass treatment dropped — it only worked on dark */
+.dv-formcard {
+  background: var(--d-card);
+  backdrop-filter: none;
+  border: 1px solid var(--d-line);
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.05),
+              0 24px 60px -34px rgba(10, 10, 10, 0.28);
+}
+.dv-formcard .field label { color: rgba(10, 10, 10, 0.72); }
+/* the page turns the label white while its field has focus, which was right
+   on the grey slab and invisible on cream */
+.dv-formcard .field:focus-within label { color: var(--d-blue); }
+.dv-formcard .field input,
+.dv-formcard .field textarea {
+  color: var(--d-ink);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(10, 10, 10, 0.14);
+}
+.dv-formcard .field input::placeholder,
+.dv-formcard .field textarea::placeholder { color: rgba(10, 10, 10, 0.34); }
+.dv-formcard .field input:focus,
+.dv-formcard .field textarea:focus {
+  border-color: var(--d-blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(53, 82, 157, 0.16);
+}
+/* Chrome paints its own autofill background; the old rule pinned it to
+   the grey slab, which would now be a dark block sitting in a pale field */
+.dv-formcard .field input:-webkit-autofill,
+.dv-formcard .field input:-webkit-autofill:hover,
+.dv-formcard .field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #fdfaf2 inset;
+  -webkit-text-fill-color: #0a0a0a;
+}
+/* on cream the button deepens on hover rather than lifting — the lifted
+   blue only existed to stay legible against the old dark panel */
+.dv-formcard .btn-submit:hover {
+  background: var(--d-blue-deep);
+  border-color: var(--d-blue-deep);
+  color: #fff;
+}
+
+/* the sidebar: one box per section, so the divider rules are redundant */
+.contact-sidebar { gap: 1rem; }
+.contact-sidebar .sidebar-divider { display: none; }
+.contact-sidebar .sidebar-block {
+  padding: 1.15rem 1.35rem 1.25rem;
+  border-radius: 16px;
+  background: var(--d-card);
+  border: 1px solid var(--d-line);
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
+}
+.contact-sidebar .sidebar-block h4 {
+  color: var(--d-blue);
+  margin-bottom: 0.55rem;
+}
+.contact-sidebar .sidebar-block p,
+.contact-sidebar .sidebar-block a { color: rgba(10, 10, 10, 0.78); }
+.contact-sidebar .sidebar-block a:hover { color: var(--d-blue); }
+.contact-sidebar .sidebar-socials a { color: rgba(10, 10, 10, 0.6); }
+.contact-sidebar .sidebar-socials a:hover { color: var(--d-blue); }
+
+/* the photo wells and the success screen, both keyed to the old dark */
+.contact-photo { background: rgba(10, 10, 10, 0.07); }
+.form-success.visible { background: var(--cream); }
+.form-success p { color: #0a0a0a !important; }
+
+/* ─── CONTACT LAYOUT ────────────────────────────────────────────────
+   Two columns. The form holds the left on its own; the right stacks the
+   photos 2x2 over the three boxes. The form spans both of the right
+   column's rows, so the two columns share a height and the last box
+   lands level with the bottom of the form. */
+.contact-body {
+  grid-template-columns: 1.75fr 0.85fr;
+  grid-template-rows: auto 1fr;
+  gap: 2.4rem;
+  align-items: stretch;
+}
+.contact-form {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.contact-photos {
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  justify-self: stretch;
+  padding-top: 0;
+}
+
+.contact-sidebar {
+  grid-column: 2;
+  grid-row: 2;
+  padding-top: 0;
+  /* the boxes sit at the foot of their row, so the stack ends on the
+     form's bottom edge rather than floating under the photos */
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  /* one column: the explicit placement above would otherwise pin
+     everything into a grid that no longer exists */
+  .contact-body { grid-template-columns: 1fr; grid-template-rows: none; gap: 2.4rem; }
+  .contact-form, .contact-photos, .contact-sidebar {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .contact-photos { grid-template-columns: 1fr 1fr; }
+  .contact-sidebar { justify-content: flex-start; }
+  /* the markup still has the boxes before the photos, so order keeps the
+     single column in the same sequence the two-column layout reads in */
+  .contact-form { order: 1; }
+  .contact-photos { order: 2; }
+  .contact-sidebar { order: 3; }
+}
+
+/* ─── PHONE-WIDTH OVERFLOW ──────────────────────────────────────────
+   At 375px the document measured 416px wide. The culprit is the page
+   transition panel transitions.js parks off to the right: it is fixed
+   with inset:0 and held at translateX(100%), so it always sits a full
+   viewport past the right edge. body already sets overflow-x:hidden,
+   but that cannot catch it — a fixed element is positioned against the
+   initial containing block, not the clipped one, so the clip has to be
+   on the viewport itself. `clip` rather than `hidden` so this does not
+   turn <html> into a scroll container, which would break the smooth
+   scrolling and any sticky positioning.
+
+   Pre-existing and site-wide, not introduced here; it only reaches the
+   three pages this file is loaded on. The closed mobile menu was the
+   visible symptom — it got stretched to 417px by the widened layout
+   viewport — and comes right on its own once the panel is contained. */
+html { overflow-x: clip; }
+
+/* ─── NO CONTACT HEADLINE ───────────────────────────────────────────
+   The word is gone, so the hero band that held it goes too; the form
+   picks up the top spacing the band used to provide. */
+.contact-hero { display: none; }
+.contact-body { padding-top: 2.6rem; }
+
+@media (max-width: 480px) {
+  .contact-body { padding-top: 1.8rem; }
+}
+
+/* Tightening the card so its bottom edge comes up. The right column's own
+   content only needs ~530px, so every pixel the form sheds here closes the
+   run of empty cream between the photos and the boxes — the boxes stay
+   pinned to the form's bottom edge throughout. */
+.dv-formcard { padding: 30px 38px 28px; }
+/* the :hover and :focus-within variants have to be named too: the reset
+   further up sets margin-bottom on all three at once, and being one class
+   more specific its 1.5rem beat this value the moment a field was hovered
+   — growing the gap by 7.2px and shoving every field below it down */
+.dv-formcard .field,
+.dv-formcard .field:hover,
+.dv-formcard .field:focus-within { margin-bottom: 1.05rem; }
+.dv-formcard .form-submit { padding-top: 1rem; }
+.dv-formcard .field textarea { min-height: 104px; }
+
+/* Hover lift, borrowed from the testimonial cards so they all behave
+   alike: 3px up onto the --e2 elevation over 260ms. The form card, the
+   three boxes and the four photos each take it.
+
+   The card carries its fields up with it, which is the card moving, not
+   the fields: all five travel the same 3px and hold their spacing. The
+   real shifting — a hovered field growing its own bottom margin and
+   shoving the ones below it down — is fixed further down this file. */
+.contact-sidebar .sidebar-block {
+  transition: transform 260ms var(--d-ease), box-shadow 260ms var(--d-ease);
+}
+.dv-formcard {
+  transition: top 260ms var(--d-ease), box-shadow 260ms var(--d-ease);
+}
+.dv-formcard:hover,
+.contact-sidebar .sidebar-block:hover {
+  box-shadow: 0 2px 4px rgba(10, 10, 10, 0.05), 0 10px 28px rgba(10, 10, 10, 0.07);
+}
+.contact-sidebar .sidebar-block:hover { transform: translateY(-3px); }
+/* The card moves with `top`, not `transform`, because it is already
+   position:relative and because a transform on it would make it the
+   containing block for the position:fixed success screen nested inside
+   the form — which then rendered inside the card instead of covering the
+   page. The boxes hold no fixed children, so they keep the transform. */
+.dv-formcard:hover { top: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  .dv-formcard, .contact-sidebar .sidebar-block { transition: none; }
+  .contact-sidebar .sidebar-block:hover { transform: none; }
+  .dv-formcard:hover { top: 0; }
+}
+
+/* The card lifts as one piece and holds that height until the pointer
+   leaves it, fields included — no bobbing as the cursor crosses between
+   the card's background and an input.
+
+   The fields do nothing at all on hover: this restates the resting border
+   rather than deleting the rule, because the page's own hover border —
+   rgba(255,255,255,0.36), from when the form sat on the grey slab — would
+   otherwise come back. They react only to being clicked into, where the
+   blue focus border and ring take over. */
+.dv-formcard .field input:hover,
+.dv-formcard .field textarea:hover { border-color: rgba(10, 10, 10, 0.14); }
+
+/* ─── PHOTO HOVER ───────────────────────────────────────────────────
+   Same 3px lift the boxes get. The photos already animate `transform`
+   on the way in — a 1.5s staggered clip-path reveal — so the hover uses
+   the separate `translate` property instead of fighting that one, and
+   the reveal is left exactly as it was.
+
+   The transition has to be restated per photo because the page sets a
+   blanket transition-delay on each one for the stagger; left alone it
+   would delay the hover by up to 0.95s too. Each rule below keeps that
+   photo's own reveal delay and gives translate and box-shadow a delay
+   of zero, so the lift answers immediately. */
+.contact-photos .contact-photo:nth-child(1),
+.contact-photos .contact-photo:nth-child(2),
+.contact-photos .contact-photo:nth-child(3),
+.contact-photos .contact-photo:nth-child(4) {
+  transition: opacity 1.3s var(--d-ease),
+              transform 1.5s var(--d-ease),
+              clip-path 1.5s var(--d-ease),
+              translate 260ms var(--d-ease) 0s,
+              box-shadow 260ms var(--d-ease) 0s;
+}
+.contact-photos .contact-photo:nth-child(1) { transition-delay: 0.5s, 0.5s, 0.5s, 0s, 0s; }
+.contact-photos .contact-photo:nth-child(2) { transition-delay: 0.65s, 0.65s, 0.65s, 0s, 0s; }
+.contact-photos .contact-photo:nth-child(3) { transition-delay: 0.8s, 0.8s, 0.8s, 0s, 0s; }
+.contact-photos .contact-photo:nth-child(4) { transition-delay: 0.95s, 0.95s, 0.95s, 0s, 0s; }
+
+.contact-photos .contact-photo:hover {
+  translate: 0 -3px;
+  box-shadow: 0 2px 4px rgba(10, 10, 10, 0.05), 0 10px 28px rgba(10, 10, 10, 0.07);
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-photos .contact-photo:hover { translate: none; }
+}
+
+/* The form's entrance animation leaves translateX(0) sitting on it, and any
+   transform other than `none` makes the element the containing block for a
+   position:fixed descendant. The success screen is nested inside the form,
+   so instead of covering the page it was being clipped into the form card.
+   Resolving to `none` once the reveal has run frees it; `none` interpolates
+   as the identity matrix, so the slide-in itself is unaffected. */
+.contact-form.slide-in { transform: none; }
+
+/* the line a placeholder project shows in place of a film */
+.dv-ov-empty {
+  padding: 0 2.6rem 1.4rem;
+  font-family: 'Tinos', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(10, 10, 10, 0.5);
+}
+@media (max-width: 600px) { .dv-ov-empty { padding: 0 1.2rem 1.2rem; } }
