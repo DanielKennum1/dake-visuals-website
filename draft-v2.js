@@ -23,11 +23,9 @@
 
   // Where both calls to action go. Absolute on purpose: the overlay pushes the
   // project's url into history, so a relative "contact.html" clicked from an
-  // open panel would resolve to /projects/contact.html and 404. While these are
-  // draft pages the link stays inside the draft set, so the reworked contact
-  // page is what you land on; shipped, it is just /contact.html.
+  // open panel would resolve to /projects/contact.html and 404.
   function contactHref() {
-    return /\/draft-/.test(location.pathname) ? '/draft-contact.html' : '/contact.html';
+    return '/contact.html';
   }
 
   // lang.js sweeps the whole document on load, so anything injected before it
