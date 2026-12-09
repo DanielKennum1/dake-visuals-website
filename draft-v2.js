@@ -48,7 +48,31 @@
       '<span data-da="Book 15 min">Book 15 min</span>' +
       '<span class="dv-pill-arrow">' + ARROW + '</span>';
     document.body.appendChild(a);
-    setTimeout(function () { a.classList.add('is-in'); }, 900);
+
+    // On the home page the pill holds back until you have scrolled halfway
+    // from the top down to the DAKE VISUALS block, so it never sits over the
+    // showreel; it slides back out if you return to the top. Elsewhere there
+    // is no such block, so it keeps the timed entrance.
+    var gate = document.querySelector('.definition');
+    if (gate) {
+      var reveal = function () {
+        // measured fresh each time: the hero's height is viewport-relative,
+        // so a resize or a late-loading asset moves the mark
+        var mark = (gate.getBoundingClientRect().top + window.pageYOffset) / 2;
+        a.classList.toggle('is-in', window.pageYOffset >= mark);
+      };
+      // scroll fires far more often than the screen repaints
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { reveal(); ticking = false; });
+      }, { passive: true });
+      window.addEventListener('resize', reveal);
+      reveal();
+    } else {
+      setTimeout(function () { a.classList.add('is-in'); }, 900);
+    }
 
     // step aside while the mobile menu is open
     var menu = document.getElementById('mobileMenu');

@@ -51,11 +51,23 @@
   letter-spacing: 0.15em;
   text-transform: uppercase;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 14px 38px -12px rgba(53, 82, 157, 0.55);
-  /* enters after the page has settled, never competes with the reveal */
+  /* Rises from well under the edge and fades up into place. The fade runs
+     a touch longer than the rise and is held back a moment, so it is still
+     softening as the pill settles rather than arriving solid and then
+     drifting. The shadow follows the fade, or it would sit on the page
+     under a pill that is not there yet. */
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s var(--d-ease), transform 0.6s var(--d-ease),
-              box-shadow 0.3s var(--d-ease), background 0.3s var(--d-ease);
+  transform: translateY(34px);
+  transition: opacity 1.15s var(--d-ease) 0.08s,
+              transform 0.95s var(--d-ease),
+              box-shadow 1.15s var(--d-ease) 0.08s,
+              background 0.3s var(--d-ease);
+}
+/* a pill at opacity 0 still takes clicks, so it would swallow taps in the
+   corner before it has arrived */
+.dv-pill:not(.is-in) {
+  pointer-events: none;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0), 0 0 0 rgba(53, 82, 157, 0);
 }
 .dv-pill.is-in { opacity: 1; transform: translateY(0); }
 .dv-pill:hover {
@@ -83,19 +95,19 @@
 
 /* out of the way while the mobile menu is open or an overlay is up */
 body.menu-is-open .dv-pill,
-body.dv-locked .dv-pill { opacity: 0; pointer-events: none; transform: translateY(14px); }
+body.dv-locked .dv-pill { opacity: 0; pointer-events: none; transform: translateY(34px); }
 
 @media (max-width: 600px) {
   .dv-pill {
     right: 50%;
-    transform: translate(50%, 14px);
+    transform: translate(50%, 34px);
     bottom: 1.1rem;
     padding: 0.82rem 1.3rem 0.82rem 1.45rem;
     font-size: 0.66rem;
   }
   .dv-pill.is-in { transform: translate(50%, 0); }
   body.menu-is-open .dv-pill,
-  body.dv-locked .dv-pill { transform: translate(50%, 14px); }
+  body.dv-locked .dv-pill { transform: translate(50%, 34px); }
 }
 
 /* ── 8 · FULL-BLEED DISPLAY TYPE ───────────────────────────────
