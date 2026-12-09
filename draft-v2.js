@@ -45,7 +45,7 @@
     a.className = 'dv-pill';
     a.href = contactHref();
     a.innerHTML =
-      '<span data-da="Book 15 min">Book 15 min</span>' +
+      '<span data-da="Book 15 min">Let\'s create</span>' +
       '<span class="dv-pill-arrow">' + ARROW + '</span>';
     document.body.appendChild(a);
 
