@@ -419,8 +419,13 @@
             <span class="err">Skriv venligst et gyldigt telefonnummer.</span>
           </div>
 
-          <!-- "Virksomhed" and "Hvad søger du hjælp til?" were removed to make the
-               form quicker; submit.php still accepts company/need if they come back. -->
+          <div class="field">
+            <label for="need">Hvad søger du hjælp til? <span class="opt">(valgfri)</span></label>
+            <textarea class="control" id="need" name="need" rows="3" maxlength="1500" autocomplete="off" placeholder="Fx en reklamefilm eller videoer til sociale medier"></textarea>
+          </div>
+
+          <!-- "Virksomhed" was removed to make the form quicker; submit.php still
+               accepts company if it comes back. -->
 
           <div class="hp" aria-hidden="true">
             <label for="website">Lad dette felt være tomt</label>
@@ -827,6 +832,13 @@
         if (!e.inputType || e.inputType === 'insertReplacementText' || e.inputType === 'insertFromPaste') normalizePhone();
       });
 
+      // "Hvad søger du hjælp til?" (optional) starts three lines tall and grows as people type
+      var need = f.need;
+      need.addEventListener('input', function () {
+        need.style.height = 'auto';
+        need.style.height = need.scrollHeight + (need.offsetHeight - need.clientHeight) + 'px';
+      });
+
       var checks = {
         name: function (v) { return v.trim().length >= 2; },
         email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
@@ -881,6 +893,7 @@
           name: f.name.value.trim(),
           email: f.email.value.trim(),
           phone: f.cc.value + ' ' + digits,
+          need: f.need.value.trim(),
           website: f.website.value,
           page: location.pathname,
           utm: adParams()

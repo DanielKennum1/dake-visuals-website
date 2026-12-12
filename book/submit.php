@@ -38,8 +38,8 @@ if (!$name || !$phone || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-// Company and "Hvad søger du hjælp til?" are optional (the form doesn't ask for
-// them right now). A lead is named after the company when given, else the person.
+// "Hvad søger du hjælp til?" is optional, and so is company (the form doesn't ask
+// for it right now). A lead is named after the company when given, else the person.
 $leadTitle = $company !== '' ? $company : $name;
 
 $config = file_exists(__DIR__ . '/notion-config.php')
