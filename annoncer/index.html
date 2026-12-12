@@ -292,7 +292,7 @@
       .cookie-text { font-size: 0.75rem; }
       .cookie-actions button { flex: 1; min-width: 0; }
     }
-    /* ─── Swipeable vertical reels under the glass card ─── */
+    /* ─── Swipeable vertical reels under the booking form ─── */
     .reels { padding: 60px 0 10px; }
     .reels-head { display: flex; align-items: center; justify-content: space-between; max-width: 1280px; margin: 0 auto 14px; padding: 0 4%; }
     .reels-hint { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(0,0,0,0.5); }
@@ -344,25 +344,23 @@
       </div>
     </section>
 
-    <section class="reels" aria-label="Udvalgte reels">
-      <div class="reels-head">
-        <span class="reels-hint">Swipe for at se mere <span class="arr" aria-hidden="true">→</span></span>
-        <div class="reels-nav">
-          <button type="button" class="rn prev" aria-label="Forrige">←</button>
-          <button type="button" class="rn next" aria-label="Næste">→</button>
+    <section class="clients" aria-label="Udvalgte samarbejder">
+      <div class="marquee">
+        <div class="track" id="track">
+          <div class="logo-item"><img src="/book/assets/clients/take-one.png" alt="TAKE ONE" /></div>
+          <div class="logo-item lg"><img src="/book/assets/clients/icefit.png" alt="ICEFIT The Box" /></div>
+          <div class="logo-item"><img src="/book/assets/clients/casablanca.png" alt="Casablanca" /></div>
+          <div class="logo-item"><img src="/book/assets/clients/evie.png" alt="EVIE Cosmetics" /></div>
+          <div class="logo-item"><img src="/book/assets/clients/aarhus-motion.png" alt="Aarhus Motion" /></div>
+          <div class="logo-item rynkeby"><img src="/book/assets/clients/rynkeby.png" alt="Rynkeby" /></div>
+          <div class="logo-item"><img src="/book/assets/clients/thy-rock.png" alt="THY Rock" /></div>
+          <div class="logo-item bliss"><img src="/book/assets/clients/bliss.png" alt="Bliss" /></div>
+          <div class="logo-item"><img src="/book/assets/clients/rfsport.png" alt="RF.Sport" /></div>
+          <div class="logo-item"><img src="/book/assets/clients/groft.png" alt="GROFT" /></div>
+          <div class="logo-item"><img src="/book/assets/clients/pace-club.png" alt="PACE Club" /></div>
+          <div class="logo-item lg"><img src="/book/assets/clients/psykiatri-fonden.png" alt="Psykiatri Fonden" /></div>
+          <div class="logo-item"><img src="/book/assets/clients/optimum-nutrition.png" alt="Optimum Nutrition" /></div>
         </div>
-      </div>
-      <div class="reels-track">
-        <div class="rc"><img src="/book/assets/reels/r1.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r1.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="rc"><img src="/book/assets/reels/r2.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r2.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="rc"><img src="/book/assets/reels/r10.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r10.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="rc"><img src="/book/assets/reels/r3.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r3.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="rc"><img src="/book/assets/reels/r4.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r4.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="rc"><img src="/book/assets/reels/r5.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r5.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="rc"><img src="/book/assets/reels/r6.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r6.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="rc"><img src="/book/assets/reels/r7.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r7.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="rc"><img src="/book/assets/reels/r8.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r8.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="rc"><img src="/book/assets/reels/r9.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r9.mp4" muted loop playsinline preload="none"></video></div>
       </div>
     </section>
 
@@ -449,23 +447,25 @@
     </section>
 
 
-    <section class="clients" aria-label="Udvalgte samarbejder">
-      <div class="marquee">
-        <div class="track" id="track">
-          <div class="logo-item"><img src="/book/assets/clients/take-one.png" alt="TAKE ONE" /></div>
-          <div class="logo-item lg"><img src="/book/assets/clients/icefit.png" alt="ICEFIT The Box" /></div>
-          <div class="logo-item"><img src="/book/assets/clients/casablanca.png" alt="Casablanca" /></div>
-          <div class="logo-item"><img src="/book/assets/clients/evie.png" alt="EVIE Cosmetics" /></div>
-          <div class="logo-item"><img src="/book/assets/clients/aarhus-motion.png" alt="Aarhus Motion" /></div>
-          <div class="logo-item rynkeby"><img src="/book/assets/clients/rynkeby.png" alt="Rynkeby" /></div>
-          <div class="logo-item"><img src="/book/assets/clients/thy-rock.png" alt="THY Rock" /></div>
-          <div class="logo-item bliss"><img src="/book/assets/clients/bliss.png" alt="Bliss" /></div>
-          <div class="logo-item"><img src="/book/assets/clients/rfsport.png" alt="RF.Sport" /></div>
-          <div class="logo-item"><img src="/book/assets/clients/groft.png" alt="GROFT" /></div>
-          <div class="logo-item"><img src="/book/assets/clients/pace-club.png" alt="PACE Club" /></div>
-          <div class="logo-item lg"><img src="/book/assets/clients/psykiatri-fonden.png" alt="Psykiatri Fonden" /></div>
-          <div class="logo-item"><img src="/book/assets/clients/optimum-nutrition.png" alt="Optimum Nutrition" /></div>
+    <section class="reels" aria-label="Udvalgte reels">
+      <div class="reels-head">
+        <span class="reels-hint">Swipe for at se mere <span class="arr" aria-hidden="true">→</span></span>
+        <div class="reels-nav">
+          <button type="button" class="rn prev" aria-label="Forrige">←</button>
+          <button type="button" class="rn next" aria-label="Næste">→</button>
         </div>
+      </div>
+      <div class="reels-track">
+        <div class="rc"><img src="/book/assets/reels/r1.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r1.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="rc"><img src="/book/assets/reels/r2.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r2.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="rc"><img src="/book/assets/reels/r10.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r10.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="rc"><img src="/book/assets/reels/r3.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r3.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="rc"><img src="/book/assets/reels/r4.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r4.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="rc"><img src="/book/assets/reels/r5.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r5.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="rc"><img src="/book/assets/reels/r6.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r6.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="rc"><img src="/book/assets/reels/r7.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r7.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="rc"><img src="/book/assets/reels/r8.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r8.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="rc"><img src="/book/assets/reels/r9.jpg" alt="" decoding="async"><video data-src="/book/assets/reels/r9.mp4" muted loop playsinline preload="none"></video></div>
       </div>
     </section>
 
